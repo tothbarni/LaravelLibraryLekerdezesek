@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Book;
+use Illuminate\Http\Request;
+
+class BookController extends Controller
+{
+    public function booksWithCopies(){
+        return Book::with("toCopies")->get();
+
+    }
+
+    public function booksWithReservations(){
+        return Book::with("reservations")->get();
+    }
+}
